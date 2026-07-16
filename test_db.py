@@ -1,14 +1,7 @@
-import os
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
-
-load_dotenv()
-
-DATABASE_URL = os.getenv("DATABASE_URL")
-
-engine = create_engine(DATABASE_URL)
+from pipeline.loaders.db_connection import engine
+from sqlalchemy import text
 
 with engine.connect() as conn:
-    result = conn.execute(text("SELECT version();"))
-    print("✅ Connected Successfully!")
-    print(result.fetchone()[0])
+    result = conn.execute(text("SELECT CURRENT_DATE"))
+    print("Database Connected Successfully!")
+    print(result.fetchone())
